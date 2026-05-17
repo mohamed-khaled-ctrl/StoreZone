@@ -1,0 +1,159 @@
+﻿@model EditStoreFormViewModel
+
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<h4 class="mb-4">
+
+    <i class="bi bi-pencil-square"></i>
+    Edit Product
+
+</h4>
+
+<form asp-controller="Stores"
+      asp-action="Edit"
+      method="post"
+      enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="row">
+
+        <!-- LEFT SIDE -->
+        <div class="col-md-6">
+
+            <!-- Name -->
+            <div class="mb-3">
+
+                <label asp-for="Name"
+                       class="form-label">
+                </label>
+
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="Product Name" />
+
+                <span asp-validation-for="Name"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <!-- Price -->
+            <div class="mb-3">
+
+                <label asp-for="Price"
+                       class="form-label">
+                </label>
+
+                <input asp-for="Price"
+                       class="form-control"
+                       placeholder="Product Price" />
+
+                <span asp-validation-for="Price"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <!-- Category -->
+            <div class="mb-3">
+
+                <label asp-for="CategoryId"
+                       class="form-label">
+                </label>
+
+                <select asp-for="CategoryId"
+                        asp-items="Model.Categories"
+                        class="form-select">
+
+                    <option value=""></option>
+
+                </select>
+
+                <span asp-validation-for="CategoryId"
+                      class="text-danger">
+                </span>
+
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+
+                <label asp-for="Description"
+                       class="form-label">
+                </label>
+
+                <textarea asp-for="Description"
+                          class="form-control"
+                              placeholder="Product Description">
+                </textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <!-- New Image -->
+                <div class="mb-3">
+
+                    <label asp-for="Image"
+                           class="form-label">
+                    </label>
+
+                    <input asp-for="Image"
+                           id="Image"
+                           type="file"
+                           class="form-control"
+                           data-rule-extension="@FileSettings.AllowedExtensions.Replace(".", string.Empty)"
+                           data-msg-extension="Not allowed extension"
+                           data-rule-filesize="@FileSettings.MaxFileSizeInBytes"
+                           data-msg-filesize="Maximum allowed size is @(FileSettings.MaxFileSizeInMB)MB" />
+
+                    <small class="text-muted">
+                        Leave empty if you don't want to change the image.
+                    </small>
+
+                    <span asp-validation-for="Image"
+                          class="text-danger d-block">
+                    </span>
+
+                </div>
+
+                <!-- Submit -->
+                <button type="submit"
+                        class="btn btn-warning text-black mt-3">
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="col-md-6 d-flex justify-content-center align-items-center">
+
+                <img src="@Model.CurrentImage"
+                     class="image-preview img-fluid rounded"
+                     alt="Current Image" />
+
+            </div>
+
+        </div>
+
+    </form>
+
+    @section Scripts {
+
+        <partial name="_ValidationScriptsPartial" />
+
+        <script src="~/js/filesize-validator.js"
+                asp-append-version="true">
+        </script>
+
+        <script src="~/js/store-form.js"
+                asp-append-version="true">
+        </script>
+    }

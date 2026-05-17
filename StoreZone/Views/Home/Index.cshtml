@@ -1,0 +1,62 @@
+﻿@model IEnumerable<Product>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning mt-5">
+
+        <h4 class="alert-heading">
+            No Product!
+        </h4>
+
+        <p class="mb-0">
+            No Product were added yet.
+        </p>
+
+    </div>
+}
+else
+{
+    <div class="row mt-5">
+
+        @foreach (var product in Model)
+        {
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <a class="card border-0 shadow-lg h-100 text-decoration-none"
+                       asp-controller="Stores"
+                       asp-action="Details"
+                       asp-route-id="@product.Id">
+
+                    <!-- Image Container -->
+                    <div class="position-relative">
+
+                        <img src="@product.ImageUrl"
+                             class="card-img-top product-image" />
+
+                        <!-- Category -->
+                        <span class="badge bg-primary position-absolute top-0 start-0 m-2">
+                            @product.Category?.Name
+                        </span>
+
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="card-footer bg-dark text-white d-flex justify-content-between align-items-center">
+
+                        <h6 class="mb-0">
+                            @product.Name
+                        </h6>
+
+                        <span class="text-info fw-bold">
+                            @product.Price.ToString("N0") EGP
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+        }
+
+    </div>
+}

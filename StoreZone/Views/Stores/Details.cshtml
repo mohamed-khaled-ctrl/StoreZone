@@ -1,0 +1,63 @@
+﻿@model Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="card border-success rounded-4 mt-5 overflow-hidden shadow-lg">
+
+    <div class="card-body p-0">
+
+        <div class="row align-items-center">
+
+            <!-- Left Side - Product Information -->
+            <div class="col-md-7 px-5 py-4 d-flex flex-column justify-content-between">
+
+                <div>
+
+                    <!-- Product Name -->
+                    <h1 class="text-info fw-bold">
+                        @Model.Name
+                    </h1>
+
+                    <!-- Category -->
+                    <span class="badge bg-primary fs-5 mb-4">
+                        @Model.Category?.Name
+                    </span>
+
+                    <!-- Description -->
+                    <p class="fs-5 text-light">
+                        @Model.Description
+                    </p>
+
+                </div>
+
+                <!-- Price -->
+                <div class="mt-4">
+
+                    <h3 class="text-success fw-bold">
+                        @Model.Price.ToString("N0") EGP
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <!-- Right Side - Product Image -->
+            <div class="col-md-5">
+
+                <div class="details-image-container">
+
+                    <img src="@Model.ImageUrl"
+                         alt="@Model.Name"
+                         class="details-image" />
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

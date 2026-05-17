@@ -1,0 +1,9 @@
+﻿global using StoreZone.Data;
+global using Microsoft.EntityFrameworkCore;
+global using System.ComponentModel.DataAnnotations;
+global using StoreZone.Models;
+global using Microsoft.AspNetCore.Mvc;
+global using StoreZone.ViewModels;
+global using Microsoft.AspNetCore.Mvc.Rendering;
+global using StoreZone.Services;
+global using StoreZone.Settings;
